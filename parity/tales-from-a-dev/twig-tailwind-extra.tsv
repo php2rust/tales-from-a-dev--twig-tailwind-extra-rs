@@ -1,0 +1,16 @@
+# tales-from-a-dev/twig-tailwind-extra at 0474fe3b7c45e91cd2072e66d85c2d468ec2469b: upstream test	method	status	rust test
+tests/Bridge/Symfony/Bundle/DependencyInjection/TalesFromADevTwigExtraTailwindExtensionTest.php	TalesFromADevTwigExtraTailwindExtensionTest::testAdditionalConfiguration	ported	crates/twig-tailwind-extra/tests/bridge/tales_from_a_dev_twig_extra_tailwind_extension_test.rs::testAdditionalConfiguration
+tests/Bridge/Symfony/Bundle/DependencyInjection/TalesFromADevTwigExtraTailwindExtensionTest.php	TalesFromADevTwigExtraTailwindExtensionTest::testDefaultConfiguration	ported	crates/twig-tailwind-extra/tests/bridge/tales_from_a_dev_twig_extra_tailwind_extension_test.rs::testDefaultConfiguration
+tests/FunctionalTest.php	FunctionalTest::testItCanMergeArrayClasses	ported	crates/twig-tailwind-extra/tests/functional_test.rs::testItCanMergeArrayClasses
+tests/FunctionalTest.php	FunctionalTest::testItCanMergeStringClasses	ported	crates/twig-tailwind-extra/tests/functional_test.rs::testItCanMergeStringClasses
+tests/FunctionalTest.php	FunctionalTest::testItCanMergeWithAdditionalConfiguration	ported	crates/twig-tailwind-extra/tests/functional_test.rs::testItCanMergeWithAdditionalConfiguration
+tests/FunctionalTest.php	FunctionalTest::testItWillReturnEmptyStringIfSuppliedNull	ported	crates/twig-tailwind-extra/tests/functional_test.rs::testItWillReturnEmptyStringIfSuppliedNull
+tests/IntegrationTest.php	IntegrationTest::testIntegration	ported	crates/twig-tailwind-extra/tests/integration_test.rs::testIntegration
+tests/IntegrationTest.php	IntegrationTest::testLegacyIntegration	n/a: the package has no .legacy.test fixture, so the data provider is empty	
+tests/TailwindClassListTest.php	TailwindClassListTest::testAppendFromLetsTheNewValueWinConflicts	ported	crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs::testAppendFromLetsTheNewValueWinConflicts
+tests/TailwindClassListTest.php	TailwindClassListTest::testGetValueMergesAndDeduplicates	ported	crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs::testGetValueMergesAndDeduplicates
+tests/TailwindClassListTest.php	TailwindClassListTest::testGetValueReturnsNullWhenEmpty	ported	crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs::testGetValueReturnsNullWhenEmpty
+tests/TailwindClassListTest.php	TailwindClassListTest::testMergeIntoLetsTheReceiverWinConflicts	ported	crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs::testMergeIntoLetsTheReceiverWinConflicts
+tests/TailwindClassListTest.php	TailwindClassListTest::testMergeIsImmutable	ported	crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs::testMergeIsImmutable
+tests/TailwindClassListTest.php	TailwindClassListTest::testRuntimeClassesFactory	ported	crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs::testRuntimeClassesFactory
+tests/TailwindClassListTest.php	TailwindClassListTest::testToStringRendersTheMergedValue	ported	crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs::testToStringRendersTheMergedValue

@@ -1,0 +1,12 @@
+# rust file	package	upstream path	reference
+crates/twig-tailwind-extra/src/bundle.rs	tales-from-a-dev/twig-tailwind-extra	src/Bridge/Symfony/Bundle/TalesFromADevTwigExtraTailwindBundle.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/src/bundle/configuration.rs	tales-from-a-dev/twig-tailwind-extra	src/Bridge/Symfony/Bundle/DependencyInjection/Configuration.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/src/bundle/tailwind_config.rs	tales-from-a-dev/twig-tailwind-extra	src/Bridge/Symfony/Bundle/Resources/config/tailwind.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/src/bundle/tales_from_a_dev_twig_extra_tailwind_extension.rs	tales-from-a-dev/twig-tailwind-extra	src/Bridge/Symfony/Bundle/DependencyInjection/TalesFromADevTwigExtraTailwindExtension.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/src/tailwind_class_list.rs	tales-from-a-dev/twig-tailwind-extra	src/TailwindClassList.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/src/tailwind_extension.rs	tales-from-a-dev/twig-tailwind-extra	src/TailwindExtension.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/src/tailwind_runtime.rs	tales-from-a-dev/twig-tailwind-extra	src/TailwindRuntime.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/tests/bridge/tales_from_a_dev_twig_extra_tailwind_extension_test.rs	tales-from-a-dev/twig-tailwind-extra	tests/Bridge/Symfony/Bundle/DependencyInjection/TalesFromADevTwigExtraTailwindExtensionTest.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/tests/functional_test.rs	tales-from-a-dev/twig-tailwind-extra	tests/FunctionalTest.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/tests/integration_test.rs	tales-from-a-dev/twig-tailwind-extra	tests/IntegrationTest.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
+crates/twig-tailwind-extra/tests/tailwind_class_list_test.rs	tales-from-a-dev/twig-tailwind-extra	tests/TailwindClassListTest.php	0474fe3b7c45e91cd2072e66d85c2d468ec2469b
