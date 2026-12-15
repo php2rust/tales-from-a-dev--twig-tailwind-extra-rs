@@ -1,0 +1,16 @@
+{
+    "description": "The PHP oracle's packages: tales-from-a-dev/twig-tailwind-extra at the version this port follows, with the versions of its dependencies symfony/ux-toolkit v3.6.0's dev install resolves (installed by scripts/record.sh into upstream/oracle-vendor). symfony/framework-bundle is replaced: the recorders use the runtime and the extension, not the bundle.",
+    "require": {
+        "symfony/cache": "8.2.1",
+        "tales-from-a-dev/tailwind-merge-php": "0.5.1",
+        "tales-from-a-dev/twig-tailwind-extra": "1.5.0",
+        "twig/html-extra": "3.31.1",
+        "twig/twig": "3.31.1"
+    },
+    "replace": {
+        "symfony/framework-bundle": "8.2.99"
+    },
+    "config": {
+        "allow-plugins": false
+    }
+}
