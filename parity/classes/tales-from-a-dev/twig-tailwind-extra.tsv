@@ -1,0 +1,8 @@
+# tales-from-a-dev/twig-tailwind-extra at 0474fe3b7c45e91cd2072e66d85c2d468ec2469b: upstream file	classes	code lines	status	rust files
+src/Bridge/Symfony/Bundle/DependencyInjection/Configuration.php	Configuration	24	ported	crates/twig-tailwind-extra/src/bundle/configuration.rs
+src/Bridge/Symfony/Bundle/DependencyInjection/TalesFromADevTwigExtraTailwindExtension.php	TalesFromADevTwigExtraTailwindExtension	16	ported	crates/twig-tailwind-extra/src/bundle/tales_from_a_dev_twig_extra_tailwind_extension.rs
+src/Bridge/Symfony/Bundle/Resources/config/tailwind.php	-	21	ported	crates/twig-tailwind-extra/src/bundle/tailwind_config.rs
+src/Bridge/Symfony/Bundle/TalesFromADevTwigExtraTailwindBundle.php	TalesFromADevTwigExtraTailwindBundle	12	ported	crates/twig-tailwind-extra/src/bundle.rs
+src/TailwindClassList.php	TailwindClassList	38	ported	crates/twig-tailwind-extra/src/tailwind_class_list.rs
+src/TailwindExtension.php	TailwindExtension	14	ported	crates/twig-tailwind-extra/src/tailwind_extension.rs
+src/TailwindRuntime.php	TailwindRuntime	29	ported	crates/twig-tailwind-extra/src/tailwind_runtime.rs

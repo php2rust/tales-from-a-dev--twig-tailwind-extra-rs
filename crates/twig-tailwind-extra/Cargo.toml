@@ -1,0 +1,43 @@
+[package]
+name = "php2rust-twig-tailwind-extra"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "Port of tales-from-a-dev/twig-tailwind-extra: the tailwind_merge and tailwind_classes Twig filters and their Symfony bundle"
+autotests = false
+
+[lib]
+# Compiled templates name the filters' functions `::twig_tailwind_extra::`.
+name = "twig_tailwind_extra"
+
+[[test]]
+name = "integration"
+path = "tests/main.rs"
+
+[dependencies]
+php-value = { workspace = true }
+psr-simple-cache = { workspace = true }
+symfony-cache = { workspace = true }
+symfony-config = { workspace = true }
+symfony-dependency-injection = { workspace = true }
+symfony-finder = { workspace = true }
+symfony-http-kernel = { workspace = true }
+symfony-twig-bridge = { workspace = true }
+tailwind-merge = { workspace = true }
+twig = { workspace = true }
+twig-html-extra = { workspace = true }
+
+[build-dependencies]
+php-value = { workspace = true }
+serde_json = { workspace = true }
+twig = { workspace = true }
+twig-html-extra = { workspace = true }
+
+[dev-dependencies]
+rstest = { workspace = true }
+serde_json = { workspace = true }
+twig-html-extra = { workspace = true }
+
+[lints]
+workspace = true

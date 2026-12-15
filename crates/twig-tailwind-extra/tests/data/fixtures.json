@@ -1,0 +1,60 @@
+{
+    "fixtures": [
+        {
+            "file": "filters/tailwind_classes.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICJweC00IHB5LTIgYmctcmVkLTUwMCBiZy1ibHVlLTUwMCJ8dGFpbHdpbmRfY2xhc3NlcyB9fQp7eyBodG1sX2F0dHIoeyBjbGFzczogInB4LTQgcHktMiBiZy1ibHVlLTUwMCJ8dGFpbHdpbmRfY2xhc3NlcyB9LCB7IGNsYXNzOiAiYmctcmVkLTUwMCIgfSkgfX0Ke3sgbnVsbHx0YWlsd2luZF9jbGFzc2VzIH19"
+                ]
+            ],
+            "data": [
+                "a",
+                []
+            ],
+            "output": "cHgtNCBweS0yIGJnLWJsdWUtNTAwCmNsYXNzPSJweC00IHB5LTIgYmctcmVkLTUwMCI="
+        },
+        {
+            "file": "filters/tailwind_merge.test",
+            "case": 0,
+            "templates": [
+                [
+                    "aW5kZXgudHdpZw==",
+                    "Cnt7ICJ0ZXh0LXJlZC01MDAgdGV4dC1ibHVlLTUwMCJ8dGFpbHdpbmRfbWVyZ2UgfX0Ke3sgImJsb2NrIGlubGluZSJ8dGFpbHdpbmRfbWVyZ2UgfX0Ke3sgY2xhc3Nlc3x0YWlsd2luZF9tZXJnZSB9fQp7eyAidHc6dGV4dC1yZWQtNTAwIHR3OnRleHQtYmx1ZS01MDAifHRhaWx3aW5kX21lcmdlIH19Cnt7IG51bGx8dGFpbHdpbmRfbWVyZ2UgfX0="
+                ]
+            ],
+            "data": [
+                "a",
+                [
+                    [
+                        [
+                            "s",
+                            "Y2xhc3Nlcw=="
+                        ],
+                        [
+                            "a",
+                            [
+                                [
+                                    0,
+                                    [
+                                        "s",
+                                        "aC0xMA=="
+                                    ]
+                                ],
+                                [
+                                    1,
+                                    [
+                                        "s",
+                                        "aC0yMA=="
+                                    ]
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ],
+            "output": "dGV4dC1ibHVlLTUwMAppbmxpbmUKaC0yMAp0dzp0ZXh0LWJsdWUtNTAw"
+        }
+    ]
+}
