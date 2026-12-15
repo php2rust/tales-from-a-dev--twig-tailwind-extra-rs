@@ -19,7 +19,7 @@ twig = { package = "php2rust-twig", git = "https://github.com/php2rust/twigphp--
 twig-html-extra = { package = "php2rust-twig-html-extra", git = "https://github.com/php2rust/twigphp--Twig-rs", rev = "b86307de6f19a24373076b7e1ba0546651ee3623" }
 
 # tales-from-a-dev/tailwind-merge-php (php2rust/tales-from-a-dev--tailwind-merge-php-rs).
-tailwind-merge = { package = "php2rust-tailwind-merge", git = "https://github.com/php2rust/tales-from-a-dev--tailwind-merge-php-rs", rev = "34baa177e72fec3e001d2105890489db07dcdcc0" }
+tailwind-merge = { package = "php2rust-tailwind-merge", git = "https://github.com/php2rust/tales-from-a-dev--tailwind-merge-php-rs", rev = "add21c052adc6390c2ff8f8564fdd2857090efa7" }
 
 # psr/simple-cache, and symfony/cache's FilesystemAdapter and Psr16Cache
 # (TailwindRuntime's default cache), symfony/config, dependency-injection,

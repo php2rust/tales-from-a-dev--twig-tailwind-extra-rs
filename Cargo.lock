@@ -2150,7 +2150,7 @@ source = "git+https://github.com/php2rust/symfony--symfony-rs?rev=fb379199bb98ce
 [[package]]
 name = "php2rust-tailwind-merge"
 version = "0.1.0"
-source = "git+https://github.com/php2rust/tales-from-a-dev--tailwind-merge-php-rs?rev=34baa177e72fec3e001d2105890489db07dcdcc0#34baa177e72fec3e001d2105890489db07dcdcc0"
+source = "git+https://github.com/php2rust/tales-from-a-dev--tailwind-merge-php-rs?rev=add21c052adc6390c2ff8f8564fdd2857090efa7#add21c052adc6390c2ff8f8564fdd2857090efa7"
 dependencies = [
  "php2rust-regex",
  "php2rust-value",
