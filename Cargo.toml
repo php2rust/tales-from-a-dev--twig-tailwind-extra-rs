@@ -184,3 +184,7 @@ php2rust-intl = { git = "https://github.com/php2rust/compatibility-tools-rs", re
 # (301). Move this rev together with the other symfony-rs revs.
 [patch."https://github.com/php2rust/symfony--symfony-rs"]
 php2rust-symfony-deprecation-contracts = { git = "https://github.com/php2rust/symfony-rs", rev = "SYMFONY_NEXT" }
+# Twig's html-extra brings these. They keep the embedded files, the stream
+# wrappers and the default MIME types.
+symfony-finder = { git = "https://github.com/php2rust/symfony-rs", rev = "SYMFONY_NEXT" }
+symfony-mime = { git = "https://github.com/php2rust/symfony-rs", rev = "SYMFONY_NEXT" }
