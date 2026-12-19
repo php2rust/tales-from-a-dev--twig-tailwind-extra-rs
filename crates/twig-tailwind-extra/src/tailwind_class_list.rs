@@ -55,7 +55,8 @@ impl TailwindClassList {
     ///
     /// # Errors
     ///
-    /// The merger's `TypeError` for a class that is not a string.
+    /// The merger's `TypeError` for a class that is not a string, and what a
+    /// validator closure of its configuration throws.
     pub fn get_value(&self) -> Result<Option<String>, Error> {
         let merged = self.merger.merge(&self.classes)?;
         Ok(if merged.is_empty() {
@@ -127,6 +128,7 @@ fn thrown(error: &Error) -> Thrown {
         Error::Cache(error) => {
             Thrown::new("Psr\\SimpleCache\\CacheException", error.to_string(), 0)
         }
+        Error::Validator(thrown) => thrown.clone(),
     }
 }
 

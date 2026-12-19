@@ -9,8 +9,8 @@
 
 use std::sync::Arc;
 
-use php_value::{PhpArray, PhpObject, Value, php_array};
-use tailwind_merge::{TailwindMerge, TailwindMergeInterface};
+use php_value::{PhpArray, PhpObject, Thrown, Value, php_array};
+use tailwind_merge::{Error, TailwindMerge, TailwindMergeInterface};
 use twig_tailwind_extra::tailwind_class_list::{CLASS, TailwindClassList};
 use twig_tailwind_extra::tailwind_runtime::TailwindRuntime;
 
@@ -124,4 +124,25 @@ fn testRuntimeClassesFactory() {
         )
     );
     assert_eq!(None, value(&runtime.classes(&Value::Null).unwrap()));
+}
+
+/// A merger whose configuration has a validator closure that throws.
+struct ThrowingMerger;
+
+impl TailwindMergeInterface for ThrowingMerger {
+    fn merge(&self, _args: &[Value]) -> Result<String, Error> {
+        Err(Error::Validator(Thrown::new(
+            "DomainException",
+            "For test.",
+            5,
+        )))
+    }
+}
+
+/// `getValue()` throws what the merger throws.
+#[test]
+fn get_value_throws_the_exception_of_a_validator() {
+    let list = TailwindClassList::new(Arc::new(ThrowingMerger), &Value::from("px-4")).unwrap();
+    let thrown = list.call_method("getValue", &[]).unwrap().unwrap_err();
+    assert_eq!(Thrown::new("DomainException", "For test.", 5), thrown);
 }

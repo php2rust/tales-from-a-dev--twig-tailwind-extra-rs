@@ -129,6 +129,7 @@ fn from_merge_error(error: &tailwind_merge::Error) -> Error {
         tailwind_merge::Error::Cache(error) => {
             Error::exception("Psr\\SimpleCache\\CacheException", error.to_string())
         }
+        tailwind_merge::Error::Validator(thrown) => from_thrown(thrown),
     }
 }
 
