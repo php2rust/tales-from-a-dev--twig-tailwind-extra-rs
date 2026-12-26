@@ -16,7 +16,7 @@
 
 use std::rc::Rc;
 
-use php_value::{Key, PhpArray, Value};
+use php2rs_compatibility_tools::value::{Key, PhpArray, Value};
 use symfony_cache::dependency_injection::pool_of;
 use symfony_dependency_injection::Result as DiResult;
 use symfony_dependency_injection::class_metadata::{ClassMetadata, ClassRegistry};

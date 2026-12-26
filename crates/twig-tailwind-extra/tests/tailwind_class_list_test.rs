@@ -9,8 +9,9 @@
 
 use std::sync::Arc;
 
-use php_value::{PhpArray, PhpObject, Value, php_array};
-use tailwind_merge::{TailwindMerge, TailwindMergeInterface};
+use php2rs_compatibility_tools::value::object::StdClass;
+use php2rs_compatibility_tools::value::{PhpArray, PhpObject, Value, php_array};
+use php2rs_tales_from_a_dev_tailwind_merge_php::{TailwindMerge, TailwindMergeInterface};
 use twig_tailwind_extra::tailwind_class_list::{CLASS, TailwindClassList};
 use twig_tailwind_extra::tailwind_runtime::TailwindRuntime;
 
@@ -124,4 +125,46 @@ fn testRuntimeClassesFactory() {
         )
     );
     assert_eq!(None, value(&runtime.classes(&Value::Null).unwrap()));
+}
+
+/// PHP unpacks the lists with their string keys: `[...$previous,
+/// ...$this->classes]` replaces the same key, and `merge(...$classes)`
+/// refuses an integer key after a string key.
+#[test]
+fn string_keys_replace_the_same_key() {
+    let previous = Value::Array(php_array!["a" => "p-1", "b" => "p-2 m-1"]);
+    let merged = class_list(php_array!["a" => "p-3"])
+        .merge_into(&previous)
+        .unwrap();
+    assert_eq!(Some("p-2 m-1".to_owned()), value(&merged));
+
+    let appended = class_list(previous)
+        .append_from(&Value::Array(php_array!["a" => "m-3", "c" => "x"]))
+        .unwrap();
+    assert_eq!(Some("p-2 m-1 x".to_owned()), value(&appended));
+
+    let thrown = appended
+        .append_from(&Value::Null)
+        .unwrap()
+        .get_value()
+        .unwrap_err();
+    assert_eq!("Error", thrown.class);
+    assert_eq!(
+        "Cannot use positional argument after named argument during unpacking",
+        thrown.message.to_string()
+    );
+}
+
+/// `getValue()` throws; `__toString()` cannot (`docs/differences.md`).
+#[test]
+fn a_class_that_is_not_a_string_is_a_type_error() {
+    let list = class_list(php_array![
+        class_list("a").into_value(),
+        Value::Array(php_array!["b"])
+    ]);
+    assert_eq!(Some("a b".to_owned()), value(&list));
+
+    let list = class_list(Value::new_object(StdClass::default()));
+    assert_eq!("TypeError", list.get_value().unwrap_err().class);
+    assert_eq!(Some("".into()), list.to_php_string());
 }

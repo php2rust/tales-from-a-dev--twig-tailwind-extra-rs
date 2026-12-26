@@ -1,6 +1,6 @@
 //! Port of tales-from-a-dev/twig-tailwind-extra v1.5.0: the
 //! `tailwind_merge` and `tailwind_classes` Twig filters, on
-//! [`tailwind_merge`], and their Symfony bundle.
+//! [`php2rs_tales_from_a_dev_tailwind_merge_php`], and their Symfony bundle.
 //!
 //! - [`tailwind_extension::TailwindExtension`]: the filters.
 //! - [`tailwind_runtime::TailwindRuntime`]: their runtime.

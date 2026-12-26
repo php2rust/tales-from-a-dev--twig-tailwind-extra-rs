@@ -19,7 +19,7 @@ This repository ports tales-from-a-dev/twig-tailwind-extra to Rust, behaviour fo
 
 - No PHP source code (php-src) in this repository. The upstream packages'
   source and tests (MIT) are the specification. PHP's own behaviour belongs
-  in php2rust-compatibility-tools (php2rust-value), learned from the oracle.
+  in php2rs-compatibility-tools (its module `value`), learned from the oracle.
 - Copy behaviour, not style. Use upstream's message texts; never reword
   one. If PHP's behaviour cannot be kept, stop and ask the owner.
 - Use existing Rust crates where they do the same job as a PHP library;
@@ -35,6 +35,8 @@ This repository ports tales-from-a-dev/twig-tailwind-extra to Rust, behaviour fo
 - Keep the licences: MIT for this port, and the upstream MIT notice
   (Tales from a Dev) in LICENSE-UPSTREAM. No wording that
   suggests the upstream authors or Tailwind Labs endorse this work.
+
+Record each difference from PHP in `docs/differences.md`.
 
 ## Binary files
 

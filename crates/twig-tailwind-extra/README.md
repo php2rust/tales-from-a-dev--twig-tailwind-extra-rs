@@ -1,4 +1,4 @@
-# php2rust-twig-tailwind-extra
+# php2rs-tales-from-a-dev-twig-tailwind-extra
 
 Private workspace crate (library name `twig_tailwind_extra`): a port of
 [tales-from-a-dev/twig-tailwind-extra](https://github.com/tales-from-a-dev/twig-tailwind-extra)
@@ -6,7 +6,7 @@ Private workspace crate (library name `twig_tailwind_extra`): a port of
 `tailwind_classes` filters and its Symfony bundle. It runs on php2rust's
 Twig (php2rust/twigphp--Twig-rs) and the tailwind-merge-php port
 (php2rust/tales-from-a-dev--tailwind-merge-php-rs). This port is MIT;
-the upstream notice (MIT, Tales from a Dev) is in `LICENSE-UPSTREAM`.
+the upstream notice (MIT, Tales from a Dev) is in [LICENSE-UPSTREAM](https://github.com/php2rust/tales-from-a-dev--twig-tailwind-extra-rs/blob/main/LICENSE-UPSTREAM).
 Unofficial, not affiliated with or endorsed by the upstream authors or
 Tailwind Labs.
 
@@ -23,18 +23,11 @@ fixture).
 | `TailwindExtension`: the `tailwind_merge` and `tailwind_classes` filters | `src/TailwindExtension.php` | IntegrationTest::testIntegration: both fixtures, output recorded from PHP |
 | The bundle: its extension, the `tales_from_a_dev_twig_extra_tailwind` configuration tree and the services of `tailwind.php` (`cache.twig.tailwind`, `twig.extension.tailwind`, `twig.runtime.tailwind`) | `src/Bridge/Symfony/Bundle/**` | TalesFromADevTwigExtraTailwindExtensionTest (all, `php` and `yml`) |
 
-Differences from PHP:
+## Differences
 
-- `TailwindClassList::__toString()` cannot throw here: a merger error
-  prints the list as an empty string. `getValue()` returns the error.
-- The bundle is a plain `Bundle` with its own extension: upstream extends
-  `AbstractBundle` but overrides `getContainerExtension()`, so it uses
-  nothing else of `AbstractBundle`. Its path is `AbstractBundle`'s,
-  `src/Bridge/Symfony`.
-- A booted container makes the runtime and the extension with the
-  constructors that `bundle::service_objects::register_classes` declares.
-  Each thread's Twig environment gets its own runtime value; all of them
-  share one merger and one cache pool, as PHP shares its one runtime.
+See [docs/differences.md](https://github.com/php2rust/tales-from-a-dev--twig-tailwind-extra-rs/blob/main/docs/differences.md).
+
+## Tests
 
 The integration fixtures are recorded from PHP
 (`scripts/record.sh fixtures` -> `tests/data/fixtures.json`) and compiled

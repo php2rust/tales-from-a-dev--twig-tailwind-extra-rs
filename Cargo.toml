@@ -1,6 +1,8 @@
 [workspace]
 members = [
     "crates/twig-tailwind-extra",
+    # The old names, forwarding to the crates above.
+    "old-name",
 ]
 resolver = "3"
 
@@ -10,25 +12,25 @@ resolver = "3"
 # `php_value::` in code. To work on several repositories at once, override
 # the git sources with local paths in an uncommitted .cargo/config.toml.
 [workspace.dependencies]
-php-value = { package = "php2rust-value", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
+php2rs-compatibility-tools = { version = "0.1.0", git = "https://github.com/php2rust/compatibility-tools", branch = "main" }
 
 # twig/twig and twig/html-extra (`html_attr`, `AttributeValueInterface`,
 # `MergeableInterface`), from php2rust/twigphp--Twig-rs.
-twig = { package = "php2rust-twig", git = "https://github.com/php2rust/twigphp--Twig-rs", branch = "main" }
-twig-html-extra = { package = "php2rust-twig-html-extra", git = "https://github.com/php2rust/twigphp--Twig-rs", branch = "main" }
+twig = { package = "php2rs-twigphp-twig", version = "0.1.0", git = "https://github.com/php2rust/twigphp--Twig-rs", branch = "main" }
+twig-html-extra = { package = "php2rs-twigphp-html-extra", version = "0.1.0", git = "https://github.com/php2rust/twigphp--Twig-rs", branch = "main" }
 
 # tales-from-a-dev/tailwind-merge-php (php2rust/tales-from-a-dev--tailwind-merge-php-rs).
-tailwind-merge = { package = "php2rust-tailwind-merge", git = "https://github.com/php2rust/tales-from-a-dev--tailwind-merge-php-rs", branch = "main" }
+php2rs-tales-from-a-dev-tailwind-merge-php = { version = "0.1.0", git = "https://github.com/php2rust/tales-from-a-dev--tailwind-merge-php-rs", branch = "main" }
 
 # psr/simple-cache, and symfony/cache's FilesystemAdapter and Psr16Cache
 # (TailwindRuntime's default cache), symfony/config, dependency-injection,
 # finder (embedded service files) and http-kernel (the bundle), from
 # php2rust/symfony--symfony-rs.
-psr-simple-cache = { git = "https://github.com/php2rust/php-fig--simple-cache-rs", branch = "main" }
+php2rs-php-fig-simple-cache = { version = "0.1.0", git = "https://github.com/php2rust/php-fig--simple-cache-rs", branch = "main" }
 symfony-cache = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main", features = ["dependency-injection", "simple-cache"] }
 symfony-config = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-dependency-injection = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
-symfony-finder = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
+php2rs-rustfony-finder = { version = "0.1.0", git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-http-kernel = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 symfony-twig-bridge = { git = "https://github.com/php2rust/symfony--symfony-rs", branch = "main" }
 

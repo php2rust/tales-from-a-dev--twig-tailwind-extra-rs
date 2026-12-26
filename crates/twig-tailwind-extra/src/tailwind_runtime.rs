@@ -12,16 +12,16 @@
 use std::slice;
 use std::sync::Arc;
 
-use php_value::{PhpArray, PhpString, Thrown, Value};
-use psr_simple_cache::CacheInterface;
+use php2rs_compatibility_tools::value::{PhpArray, PhpString, Thrown, Value};
+use php2rs_php_fig_simple_cache::CacheInterface;
+use php2rs_tales_from_a_dev_tailwind_merge_php::{TailwindMerge, TailwindMergeInterface};
 use symfony_cache::AdapterInterface;
 use symfony_cache::filesystem_adapter::FilesystemAdapter;
 use symfony_cache::psr16_cache::Psr16Cache;
-use tailwind_merge::{TailwindMerge, TailwindMergeInterface};
 use twig::Error;
 use twig::runtime::{Call, R};
 
-use crate::tailwind_class_list::TailwindClassList;
+use crate::tailwind_class_list::{TailwindClassList, thrown};
 
 /// `TailwindRuntime::class`, for the runtime loaders.
 pub const RUNTIME_CLASS: &str = "TalesFromADev\\Twig\\Extra\\Tailwind\\TailwindRuntime";
@@ -69,7 +69,10 @@ impl TailwindRuntime {
     ///
     /// The merger's `TypeError` for a class that is not a string, and
     /// what the cache pool throws.
-    pub fn merge(&self, classes: &Value) -> Result<String, tailwind_merge::Error> {
+    pub fn merge(
+        &self,
+        classes: &Value,
+    ) -> Result<String, php2rs_tales_from_a_dev_tailwind_merge_php::Error> {
         self.merger.merge(slice::from_ref(classes))
     }
 
@@ -110,7 +113,7 @@ fn coerce_to_string(value: &Value) -> Option<Value> {
         Value::Int(_) | Value::Float(_) | Value::Bool(_) => {
             value.to_php_string().map(Value::String)
         }
-        Value::Object(object) if object.is_stringable() && object.traverse().is_none() => {
+        Value::Object(object) if object.is_stringable() => {
             object.to_php_string().map(Value::String)
         }
         _ => None,
@@ -120,16 +123,6 @@ fn coerce_to_string(value: &Value) -> Option<Value> {
 /// An exception of a method, as Twig reports it.
 fn from_thrown(thrown: &Thrown) -> Error {
     Error::exception(thrown.class.clone(), thrown.message.as_bytes().to_vec())
-}
-
-/// An exception of the merger, as Twig reports it.
-fn from_merge_error(error: &tailwind_merge::Error) -> Error {
-    match error {
-        tailwind_merge::Error::Type(message) => Error::exception("TypeError", message.as_str()),
-        tailwind_merge::Error::Cache(error) => {
-            Error::exception("Psr\\SimpleCache\\CacheException", error.to_string())
-        }
-    }
 }
 
 /// `[TailwindRuntime::class, 'merge']`, the `tailwind_merge` filter
@@ -145,7 +138,7 @@ pub fn merge_filter(call: &Call<'_>, arguments: Vec<Value>) -> R {
     };
     let merged = runtime
         .merge(&classes)
-        .map_err(|error| from_merge_error(&error))?;
+        .map_err(|error| from_thrown(&thrown(error)))?;
     Ok(Value::String(PhpString::from(merged)))
 }
 
@@ -168,6 +161,6 @@ pub fn classes_filter(call: &Call<'_>, arguments: Vec<Value>) -> R {
     };
     let list = runtime
         .classes(&classes)
-        .map_err(|thrown| from_thrown(&thrown))?;
+        .map_err(|error| from_thrown(&error))?;
     Ok(list.into_value())
 }

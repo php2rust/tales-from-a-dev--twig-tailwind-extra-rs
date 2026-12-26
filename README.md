@@ -28,7 +28,10 @@ works on php2rust's Twig (php2rust/twigphp--Twig-rs) and
 tales-from-a-dev/tailwind-merge-php's port
 (php2rust/tales-from-a-dev--tailwind-merge-php-rs). The upstream revision is
 recorded in `parity/packages.tsv`; the current scope is in the
-[crate README](crates/twig-tailwind-extra/README.md).
+[crate README](crates/twig-tailwind-extra/README.md), and the known differences from
+PHP are in [docs/differences.md](docs/differences.md). The crate is
+`php2rs-tales-from-a-dev-twig-tailwind-extra`; the old name forwards to it
+(`old-name/`).
 
 ## Checks
 

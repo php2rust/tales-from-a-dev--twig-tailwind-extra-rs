@@ -5,7 +5,7 @@
 //! [`Bundle`] here: one whose extension is
 //! [`TalesFromADevTwigExtraTailwindExtension`]. Its path is
 //! `AbstractBundle::getPath()`, `\dirname(__FILE__, 2)`, in the embedded
-//! vendor directory (see [`symfony_finder::embedded`]).
+//! vendor directory (see [`php2rs_rustfony_finder::embedded`]).
 //!
 //! Upstream: tales-from-a-dev/twig-tailwind-extra src/Bridge/Symfony/Bundle/TalesFromADevTwigExtraTailwindBundle.php
 
