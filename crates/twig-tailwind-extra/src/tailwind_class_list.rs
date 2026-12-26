@@ -158,7 +158,7 @@ fn to_classes(value: &Value) -> Result<PhpArray, Thrown> {
                                 0,
                             ));
                         }
-                    };
+                    }
                     classes = unpack(classes, &entry)?;
                 }
                 return Ok(classes);
