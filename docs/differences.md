@@ -7,7 +7,7 @@ differences of the crates that it uses (Twig, tailwind-merge-php and the Symfony
 
 Review: tests and source compared with the PHP source on 2026-12-26
 (`parity/ported-test-audit.tsv`).
-Not yet approved by the owner.
+Approved by the owner on 2026-12-26.
 
 | No. | In PHP | In this port | Reason | Test |
 |---|---|---|---|---|
