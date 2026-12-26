@@ -2,7 +2,7 @@
 //!
 //! Upstream: tales-from-a-dev/twig-tailwind-extra tests/FunctionalTest.php
 
-use php_value::{PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{PhpArray, Value, php_array};
 use twig_tailwind_extra::tailwind_runtime::TailwindRuntime;
 
 /// `$runtime->merge($classes)`.

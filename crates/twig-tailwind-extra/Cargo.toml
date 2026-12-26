@@ -1,10 +1,17 @@
 [package]
-name = "php2rust-twig-tailwind-extra"
-version = "0.1.0"
+name = "php2rs-tales-from-a-dev-twig-tailwind-extra"
+# This crate's own version, then the version of tales-from-a-dev/twig-tailwind-extra it ports.
+version = "0.1.0+1.5.0"
 edition = "2024"
 license = "MIT"
+# Not published before the owner's decision.
 publish = false
-description = "Port of tales-from-a-dev/twig-tailwind-extra: the tailwind_merge and tailwind_classes Twig filters and their Symfony bundle"
+description = "Port of tales-from-a-dev/twig-tailwind-extra to Rust, with the behaviour of the PHP package"
+repository = "https://github.com/php2rust/tales-from-a-dev--twig-tailwind-extra-rs"
+homepage = "https://www.php2rust.io/"
+readme = "README.md"
+keywords = ["php", "php2rust", "twig", "tailwind", "symfony"]
+include = ["/src", "/README.md", "/LICENSE*", "/NOTICE*"]
 autotests = false
 
 [lib]
@@ -16,20 +23,20 @@ name = "integration"
 path = "tests/main.rs"
 
 [dependencies]
-php-value = { workspace = true }
-psr-simple-cache = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["value"] }
+php2rs-php-fig-simple-cache = { workspace = true }
 symfony-cache = { workspace = true }
 symfony-config = { workspace = true }
 symfony-dependency-injection = { workspace = true }
-symfony-finder = { workspace = true }
+php2rs-rustfony-finder = { workspace = true }
 symfony-http-kernel = { workspace = true }
 symfony-twig-bridge = { workspace = true }
-tailwind-merge = { workspace = true }
+php2rs-tales-from-a-dev-tailwind-merge-php = { workspace = true }
 twig = { workspace = true }
 twig-html-extra = { workspace = true }
 
 [build-dependencies]
-php-value = { workspace = true }
+php2rs-compatibility-tools = { workspace = true, features = ["value"] }
 serde_json = { workspace = true }
 twig = { workspace = true }
 twig-html-extra = { workspace = true }

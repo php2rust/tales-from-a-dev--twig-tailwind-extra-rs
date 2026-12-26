@@ -3,7 +3,7 @@
 //!
 //! Upstream: tales-from-a-dev/twig-tailwind-extra src/Bridge/Symfony/Bundle/DependencyInjection/Configuration.php
 
-use php_value::{PhpArray, Value};
+use php2rs_compatibility_tools::value::{PhpArray, Value};
 use symfony_config::definition::builder::TreeBuilder;
 use symfony_config::{ConfigurationInterface, Error};
 

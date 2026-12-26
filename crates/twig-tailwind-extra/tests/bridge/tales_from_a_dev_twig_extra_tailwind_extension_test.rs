@@ -3,7 +3,7 @@
 //! The `yml` fixture is a copy of upstream's (`data/Fixtures/yml`); the
 //! `php` fixture runs PHP code, so its Rust port is registered with the
 //! `PhpFileLoader` at its path, embedded (see
-//! [`symfony_finder::embedded`]).
+//! [`php2rs_rustfony_finder::embedded`]).
 //!
 //! Upstream: tales-from-a-dev/twig-tailwind-extra tests/Bridge/Symfony/Bundle/DependencyInjection/TalesFromADevTwigExtraTailwindExtensionTest.php
 
@@ -14,7 +14,8 @@
 
 use std::sync::Arc;
 
-use php_value::{PhpArray, Value, php_array};
+use php2rs_compatibility_tools::value::{PhpArray, Value, php_array};
+use php2rs_rustfony_finder::embedded;
 use rstest::{fixture, rstest};
 use symfony_config::FileLocator;
 use symfony_config::loader::LoaderInterface;
@@ -22,7 +23,6 @@ use symfony_dependency_injection::loader::{
     PhpFile, PhpFileLoader, Returned, YamlFileLoader, from_config_error, lock, shared,
 };
 use symfony_dependency_injection::{ContainerBuilder, ParameterBag};
-use symfony_finder::embedded;
 use twig_tailwind_extra::bundle::tales_from_a_dev_twig_extra_tailwind_extension::TalesFromADevTwigExtraTailwindExtension;
 use twig_tailwind_extra::tailwind_extension::CLASS as TAILWIND_EXTENSION;
 use twig_tailwind_extra::tailwind_runtime::RUNTIME_CLASS as TAILWIND_RUNTIME;

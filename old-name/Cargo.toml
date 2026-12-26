@@ -1,0 +1,16 @@
+[package]
+name = "php2rust-twig-tailwind-extra"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+description = "The old name of php2rs-tales-from-a-dev-twig-tailwind-extra; use that crate instead"
+
+[lib]
+name = "twig_tailwind_extra"
+
+[dependencies]
+new = { package = "php2rs-tales-from-a-dev-twig-tailwind-extra", path = "../crates/twig-tailwind-extra" }
+
+[lints]
+workspace = true

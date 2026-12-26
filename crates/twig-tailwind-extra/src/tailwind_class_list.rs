@@ -15,8 +15,8 @@
 use std::fmt;
 use std::sync::Arc;
 
-use php_value::{PhpArray, PhpObject, PhpString, Thrown, Value};
-use tailwind_merge::{Error, TailwindMergeInterface};
+use php2rs_compatibility_tools::value::{Key, PhpArray, PhpObject, PhpString, Thrown, Value};
+use php2rs_tales_from_a_dev_tailwind_merge_php::{Error, TailwindMergeInterface};
 use twig_html_extra::html_attr::{ATTRIBUTE_VALUE_INTERFACE, MERGEABLE_INTERFACE};
 
 /// `TailwindClassList::class`.
@@ -27,7 +27,8 @@ pub const CLASS: &str = "TalesFromADev\\Twig\\Extra\\Tailwind\\TailwindClassList
 #[derive(Clone)]
 pub struct TailwindClassList {
     merger: Arc<dyn TailwindMergeInterface>,
-    classes: Vec<Value>,
+    /// The class lists with the keys that they were unpacked with.
+    classes: PhpArray,
 }
 
 impl fmt::Debug for TailwindClassList {
@@ -47,7 +48,7 @@ impl TailwindClassList {
     pub fn new(merger: Arc<dyn TailwindMergeInterface>, classes: &Value) -> Result<Self, Thrown> {
         Ok(Self {
             merger,
-            classes: to_classes(classes)?,
+            classes: unpack(PhpArray::new(), &to_classes(classes)?)?,
         })
     }
 
@@ -55,9 +56,21 @@ impl TailwindClassList {
     ///
     /// # Errors
     ///
-    /// The merger's `TypeError` for a class that is not a string.
-    pub fn get_value(&self) -> Result<Option<String>, Error> {
-        let merged = self.merger.merge(&self.classes)?;
+    /// The merger's `TypeError` for a class that is not a string, and PHP's
+    /// `Error` for an integer key after a string key, because
+    /// `merge(...$this->classes)` unpacks the string keys as named arguments.
+    pub fn get_value(&self) -> Result<Option<String>, Thrown> {
+        let mut keys = self.classes.keys();
+        if keys.any(|key| matches!(key, Key::Str(_))) && keys.any(|key| matches!(key, Key::Int(_)))
+        {
+            return Err(Thrown::new(
+                "Error",
+                "Cannot use positional argument after named argument during unpacking",
+                0,
+            ));
+        }
+        let classes: Vec<Value> = self.classes.values().cloned().collect();
+        let merged = self.merger.merge(&classes).map_err(thrown)?;
         Ok(if merged.is_empty() {
             None
         } else {
@@ -66,32 +79,30 @@ impl TailwindClassList {
     }
 
     /// `mergeInto($previous)`: `$previous`'s classes, then these, which
-    /// win conflicts.
+    /// win conflicts. A string key replaces the same key of the other list.
     ///
     /// # Errors
     ///
     /// What iterating a `Traversable` throws.
     pub fn merge_into(&self, previous: &Value) -> Result<Self, Thrown> {
-        let mut classes = to_classes(previous)?;
-        classes.extend(self.classes.iter().cloned());
+        let classes = unpack(PhpArray::new(), &to_classes(previous)?)?;
         Ok(Self {
             merger: Arc::clone(&self.merger),
-            classes,
+            classes: unpack(classes, &self.classes)?,
         })
     }
 
     /// `appendFrom($newValue)`: these classes, then the new ones, which
-    /// win conflicts.
+    /// win conflicts. A string key replaces the same key of the other list.
     ///
     /// # Errors
     ///
     /// What iterating a `Traversable` throws.
     pub fn append_from(&self, new_value: &Value) -> Result<Self, Thrown> {
-        let mut classes = self.classes.clone();
-        classes.extend(to_classes(new_value)?);
+        let classes = unpack(PhpArray::new(), &self.classes)?;
         Ok(Self {
             merger: Arc::clone(&self.merger),
-            classes,
+            classes: unpack(classes, &to_classes(new_value)?)?,
         })
     }
 
@@ -102,31 +113,72 @@ impl TailwindClassList {
     }
 }
 
-/// `toClasses($value)`: a class list's classes, an iterable's values, or
-/// the value itself.
-fn to_classes(value: &Value) -> Result<Vec<Value>, Thrown> {
+/// `[...$classes, ...$more]`: integer keys are numbered again, a string key
+/// replaces the same key.
+fn unpack(mut classes: PhpArray, more: &PhpArray) -> Result<PhpArray, Thrown> {
+    for (key, class) in more.iter() {
+        match key {
+            Key::Int(_) => {
+                classes.push(class.clone()).map_err(|_| {
+                    Thrown::new(
+                        "Error",
+                        "Cannot add element to the array as the next element is already occupied",
+                        0,
+                    )
+                })?;
+            }
+            Key::Str(_) => {
+                classes.insert(key.clone(), class.clone());
+            }
+        }
+    }
+    Ok(classes)
+}
+
+/// `toClasses($value)`: a class list's classes, an iterable's values with
+/// their string keys, or the value itself.
+fn to_classes(value: &Value) -> Result<PhpArray, Thrown> {
     match value {
-        Value::Array(array) => Ok(array.values().cloned().collect()),
+        Value::Array(array) => return Ok(array.clone()),
         Value::Object(object) => {
             if let Some(list) = object.downcast_ref::<TailwindClassList>() {
                 return Ok(list.classes.clone());
             }
-            match object.traverse() {
-                Some(entries) => Ok(entries?.into_iter().map(|(_, value)| value).collect()),
-                None => Ok(vec![value.clone()]),
+            if let Some(entries) = object.traverse() {
+                let mut classes = PhpArray::new();
+                for (key, class) in entries? {
+                    let mut entry = PhpArray::new();
+                    match key {
+                        Value::Int(_) => entry.insert(0, class),
+                        Value::String(key) => entry.insert(key, class),
+                        _ => {
+                            return Err(Thrown::new(
+                                "Error",
+                                "Keys must be of type int|string during array unpacking",
+                                0,
+                            ));
+                        }
+                    };
+                    classes = unpack(classes, &entry)?;
+                }
+                return Ok(classes);
             }
         }
-        _ => Ok(vec![value.clone()]),
+        _ => {}
     }
+    let mut classes = PhpArray::new();
+    classes.insert(0, value.clone());
+    Ok(classes)
 }
 
 /// An exception of the merger, as PHP code catches it.
-fn thrown(error: &Error) -> Thrown {
+pub(crate) fn thrown(error: Error) -> Thrown {
     match error {
-        Error::Type(message) => Thrown::new("TypeError", message.as_str(), 0),
+        Error::Type(message) => Thrown::new("TypeError", message, 0),
         Error::Cache(error) => {
             Thrown::new("Psr\\SimpleCache\\CacheException", error.to_string(), 0)
         }
+        Error::Validator(thrown) => thrown,
     }
 }
 
@@ -176,8 +228,7 @@ impl PhpObject for TailwindClassList {
         Some(match name.to_ascii_lowercase().as_str() {
             "getvalue" => self
                 .get_value()
-                .map(|value| value.map_or(Value::Null, Value::from))
-                .map_err(|error| thrown(&error)),
+                .map(|value| value.map_or(Value::Null, Value::from)),
             "__tostring" => Ok(Value::String(self.to_php_string().unwrap_or_default())),
             "mergeinto" => self.merge_into(&argument()).map(Self::into_value),
             "appendfrom" => self.append_from(&argument()).map(Self::into_value),

@@ -2,18 +2,18 @@
 //! extension and the Twig runtime.
 //!
 //! The file is embedded at [`TAILWIND_PHP`] (see
-//! [`symfony_finder::embedded`]); [`php_files`] gives its port to the
+//! [`php2rs_rustfony_finder::embedded`]); [`php_files`] gives its port to the
 //! `PhpFileLoader` that loads it.
 //!
 //! Upstream: tales-from-a-dev/twig-tailwind-extra src/Bridge/Symfony/Bundle/Resources/config/tailwind.php
 
-use php_value::{PhpArray, php_array};
+use php2rs_compatibility_tools::value::{PhpArray, php_array};
+use php2rs_rustfony_finder::embedded;
 use symfony_dependency_injection::Result;
 use symfony_dependency_injection::loader::configurator::{
     ContainerConfigurator, abstract_arg, service,
 };
 use symfony_dependency_injection::loader::{ConfigCallable, PhpFile};
-use symfony_finder::embedded;
 
 use super::PACKAGE_DIR;
 use crate::tailwind_extension::CLASS as TAILWIND_EXTENSION;
